@@ -220,15 +220,17 @@ button.btn{align-self:flex-start}
           </div>
         </div>
         <div class="cond" data-for="Staff or guest">
+          <label for="c-team">Your team<input id="c-team" name="team"></label>
+        </div>
+        <div class="cond" data-for="Investor or speaker|Staff or guest">
           <fieldset class="choice">
             <legend>Who is this stay for?</legend>
             <label for="c-for-me"><input type="radio" id="c-for-me" name="forWhom" value="Myself">Myself</label>
-            <label for="c-for-guest"><input type="radio" id="c-for-guest" name="forWhom" value="A guest I'm hosting">A guest I'm hosting</label>
+            <label for="c-for-guest"><input type="radio" id="c-for-guest" name="forWhom" value="Someone else">I'm booking for someone else</label>
           </fieldset>
-          <label for="c-team">Your team<input id="c-team" name="team"></label>
           <div class="row" id="c-guest-wrap" hidden>
-            <label for="c-guest-name">Guest's name<input id="c-guest-name" name="guestName"></label>
-            <label for="c-guest-email">Guest's email<input id="c-guest-email" name="guestEmail" type="email"></label>
+            <label for="c-guest-name">Their name<input id="c-guest-name" name="guestName"></label>
+            <label for="c-guest-email">Their email<input id="c-guest-email" name="guestEmail" type="email"></label>
           </div>
         </div>
         <div class="row">
@@ -292,9 +294,9 @@ button.btn{align-self:flex-start}
   var conds=[].slice.call(f.querySelectorAll(".cond"));
   function updateCond(){
     var prog=f.elements["program"].value;
-    conds.forEach(function(c){c.classList.toggle("show",c.dataset.for===prog)});
+    conds.forEach(function(c){c.classList.toggle("show",!!prog&&c.dataset.for.split("|").indexOf(prog)>-1)});
     document.getElementById("c-cohort-other-wrap").hidden=f.elements["cohort"].value!=="Other";
-    var guest=(f.querySelector('input[name="forWhom"]:checked')||{}).value==="A guest I'm hosting";
+    var guest=(f.querySelector('input[name="forWhom"]:checked')||{}).value==="Someone else";
     document.getElementById("c-guest-wrap").hidden=!guest;
   }
   f.addEventListener("change",updateCond);
@@ -308,8 +310,9 @@ button.btn{align-self:flex-start}
     if(prog==="Portfolio founder"){if(!v("company"))return show("Add your company name.","bad");extra.push(["Company",v("company")])}
     if(prog==="Visiting cohort"){if(!v("cohort"))return show("Choose your cohort.","bad");var co=v("cohort")==="Other"?v("cohortOther"):v("cohort");if(!co)return show("Tell us which cohort or program.","bad");extra.push(["Cohort",co])}
     if(prog==="Investor or speaker"){if(!v("org"))return show("Add your firm or organization.","bad");extra.push(["Organization",v("org")]);if(v("event"))extra.push(["Event",v("event")])}
-    if(prog==="Staff or guest"){if(!forWhom)return show("Tell us who the stay is for.","bad");if(!v("team"))return show("Add your team.","bad");extra.push(["Team",v("team")]);
-      if(forWhom==="A guest I'm hosting"){if(!v("guestName")||!/^\S+@\S+\.\S+$/.test(v("guestEmail")))return show("Add your guest's name and a valid email.","bad");extra.push(["Staying",v("guestName")+" ("+v("guestEmail")+")"])}else{extra.push(["Staying","You"])}}
+    if(prog==="Staff or guest"){if(!v("team"))return show("Add your team.","bad");extra.push(["Team",v("team")])}
+    if(prog==="Investor or speaker"||prog==="Staff or guest"){if(!forWhom)return show("Tell us who the stay is for.","bad");
+      if(forWhom==="Someone else"){if(!v("guestName")||!/^\S+@\S+\.\S+$/.test(v("guestEmail")))return show("Add the name and a valid email of the person staying.","bad");extra.push(["Staying",v("guestName")+" ("+v("guestEmail")+")"])}else{extra.push(["Staying","You"])}}
     if(!v("in")||!v("out"))return show("Pick a check-in and a checkout date.","bad");
     var n=check();if(n===null)return;
     var list=document.getElementById("done-list");list.innerHTML="";
