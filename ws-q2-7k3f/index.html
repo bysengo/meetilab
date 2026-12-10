@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Western Supply housing requests (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --ink:#1c2422; --muted:#5c6966; --line:#d5dad7;
+  --accent:#0f5f58; --accent-ink:#ffffff; --accent-soft:#d9ebe8;
+  --warn:#8a5a00; --warn-soft:#f6e9c8; --bad:#a3322a; --bad-soft:#f6dcd9;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#131817; --panel:#1c2322; --ink:#e7ecea; --muted:#9aa8a4; --line:#33403d;
+  --accent:#55bdb1; --accent-ink:#0c1f1d; --accent-soft:#1f3b38;
+  --warn:#e8c26a; --warn-soft:#3d3113; --bad:#f0958c; --bad-soft:#40201d; color-scheme:dark;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%}
+.preview{background:var(--warn-soft);color:var(--warn);font-size:14px;text-align:center;padding:8px 16px}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font:700 32px/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:700 19px/1.2 var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+.lede{font-size:18px;max-width:60ch}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.note{font-size:14px;border-radius:7px;padding:9px 11px;background:var(--accent-soft)}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.bad{background:var(--bad-soft);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row>*{flex:1 1 180px;min-width:0}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+input,select,textarea{font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px 10px;width:100%}
+textarea{min-height:72px;resize:vertical}
+button{font:600 16px var(--body);border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:11px 16px;cursor:pointer;align-self:flex-start}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<p class="preview">Preview only. This page is not live and requests are not being collected yet.</p>
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Request a stay at Western Supply</h1>
+    <p class="lede">Furnished housing in Tulsa for founders, visiting cohorts, investors and guests. Now taking requests for Q2 2027, April through June.</p>
+    <p class="note">A request is not a confirmed booking. Units and dates are still being finalized, and every request gets a reply.</p>
+  </header>
+
+  <form class="card" id="reqForm" novalidate>
+    <h2>Your request</h2>
+    <div class="row">
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+    </div>
+    <div class="row">
+      <label for="f-program">Program<select id="f-program" name="program">
+        <option value="">Choose a program</option>
+        <option>TLV portfolio founders</option><option>Visiting cohorts</option><option>Investors and speakers</option><option>GKFF staff and guests</option>
+      </select></label>
+      <label for="f-purpose">Purpose of stay<select id="f-purpose" name="purpose">
+        <option value="">Choose a purpose</option>
+        <option>Program or cohort session</option><option>Relocating to Tulsa</option><option>Investor or partner visit</option><option>Speaking or event</option><option>Other</option>
+      </select></label>
+    </div>
+    <div class="row">
+      <label for="f-in">Check-in<input id="f-in" name="in" type="date" min="2027-04-01" max="2027-06-30"></label>
+      <label for="f-out">Checkout<input id="f-out" name="out" type="date" min="2027-04-02" max="2027-07-31"></label>
+      <label for="f-guests">Guests<input id="f-guests" name="guests" type="number" min="1" max="8" value="1" inputmode="numeric"></label>
+    </div>
+    <label for="f-notes">Anything we should know (optional)<textarea id="f-notes" name="notes"></textarea></label>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <button type="submit">Send request</button>
+  </form>
+
+  <section class="card">
+    <h2>What happens next</h2>
+    <ol>
+      <li>Your request is reviewed against your program, dates and purpose of stay.</li>
+      <li>You get an email with a decision. If approved, it includes your unit, dates and cost.</li>
+      <li>Before check-in you receive arrival details and a door code for your stay.</li>
+    </ol>
+    <p class="sub">Check-in from 4:00 PM. Checkout by 11:00 AM.</p>
+  </section>
+</main>
+<script>
+"use strict";
+(function(){
+  var f=document.getElementById("reqForm"),msg=document.getElementById("msg");
+  function show(text,kind){msg.innerHTML="";var p=document.createElement("p");p.className="note"+(kind?" "+kind:"");p.textContent=text;msg.appendChild(p)}
+  function nights(a,b){return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/864e5)}
+  function check(){
+    var a=f.elements["in"].value,b=f.elements["out"].value;
+    if(!a||!b){msg.innerHTML="";return null}
+    if(b<=a){show("Checkout has to be after check-in.","bad");return null}
+    if(a<"2027-04-01"||a>"2027-06-30"){show("Check-in has to fall between April 1 and June 30, 2027.","bad");return null}
+    var n=nights(a,b);show(n+(n===1?" night":" nights")+" requested.");return n;
+  }
+  f.addEventListener("input",check);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=function(k){return f.elements[k].value.trim()};
+    if(!v("name")||!/^\S+@\S+\.\S+$/.test(v("email")))return show("Add your name and a valid email.","bad");
+    if(!v("program")||!v("purpose"))return show("Choose a program and a purpose.","bad");
+    if(!v("in")||!v("out"))return show("Pick a check-in and a checkout date.","bad");
+    if(check()===null)return;
+    show("This is a preview, so your request was not sent or saved. When the page goes live, you would get a confirmation email here.","warn");
+  });
+})();
+</script>
+</body>
+</html>
