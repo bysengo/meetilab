@@ -97,25 +97,15 @@ section{padding:56px 0}
 </div></section>
 
 <style>
-.stay{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.gallery{display:grid;grid-template-columns:1fr;gap:12px;margin-top:26px}
-.gallery figure{margin:0;position:relative;background:var(--line);aspect-ratio:3/2;overflow:hidden}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;color:#fff;font-size:14px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-@media (min-width:760px){.gallery{grid-template-columns:1.4fr 1fr}}
-.incl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 20px;margin-top:22px;padding:0;list-style:none;font-size:14px}
-.incl li{border-top:1px solid var(--line);padding-top:10px}
+.bleed{display:grid;grid-template-columns:1fr;gap:4px;padding:0;background:var(--band)}
+.bleed figure{margin:0;overflow:hidden;height:62vw;max-height:520px}
+.bleed img{width:100%;height:100%;object-fit:cover}
+@media (min-width:760px){.bleed{grid-template-columns:1.4fr 1fr}.bleed figure{height:min(70vh,640px);max-height:none}}
 </style>
-<section class="stay"><div class="wrap">
-  <h2>Arrive with a suitcase. Everything else is here.</h2>
-  <div class="gallery">
-    <figure><span class="tag">Stand-in photo</span><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg/1920px-Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg" alt="Furnished living room with a sofa and balcony door"><figcaption>Furnished living space with in-unit washer and dryer</figcaption></figure>
-    <figure><span class="tag">Stand-in photo</span><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/C4DI_interior_coworking_space_2025.jpg/960px-C4DI_interior_coworking_space_2025.jpg" alt="Bright open coworking space with desks"><figcaption>Coworking space in the building</figcaption></figure>
-  </div>
-  <ul class="incl">
-    <li>Furnished unit</li><li>Fresh linens and towels</li><li>Wi-Fi</li><li>Cleaning between stays</li><li>Your own door code</li><li>Pool and fitness center</li>
-  </ul>
-</div></section>
+<section class="bleed" aria-label="Photos of the stay">
+  <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg/1920px-Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg" alt="Furnished living room with a sofa and balcony door"></figure>
+  <figure><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/C4DI_interior_coworking_space_2025.jpg/1920px-C4DI_interior_coworking_space_2025.jpg" alt="Bright open coworking space with desks"></figure>
+</section>
 
 <style>
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
