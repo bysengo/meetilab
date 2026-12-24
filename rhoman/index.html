@@ -25,6 +25,8 @@ img{display:block;max-width:100%}
 .stage img{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);object-fit:cover;border-radius:10px}
 .hero h1{margin:0;font:400 10vw/1 "Unbounded","Arial Black",sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#0a0a0a}
 .hero h1 span{position:absolute;white-space:nowrap}
+.hero h1 i{font-style:normal}
+.hero h1 i.on{color:#fff}
 .hero h1 .a{left:5vw;top:20%}
 .hero h1 .b{right:4vw;top:62%}
 @media (min-width:760px){.stage{--w:min(28vw,48vh)}.hero h1{font-size:6.2vw}.hero h1 .a{left:8vw}.hero h1 .b{right:6vw}}
@@ -32,7 +34,7 @@ img{display:block;max-width:100%}
 <header class="hero">
   <div class="stage">
     <img src="olaplex-oil.jpg" alt="Rhoman Keitzman laughing, holding a small bottle over one eye">
-    <h1><span class="a">Rhoman</span> <span class="b">Keitzman</span></h1>
+    <h1 aria-label="Rhoman Keitzman"><span class="a" aria-hidden="true"><i>R</i><i>h</i><i>o</i><i>m</i><i>a</i><i>n</i></span> <span class="b" aria-hidden="true"><i>K</i><i>e</i><i>i</i><i>t</i><i>z</i><i>m</i><i>a</i><i>n</i></span></h1>
   </div>
 </header>
 
@@ -102,6 +104,14 @@ let x0=null,swiped=false;
 lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;swiped=false},{passive:true});
 lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){show(cur+(d<0?1:-1));swiped=true}x0=null});
 lb.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);
+// Letters of the name that sit over the hero photo turn white; the rest stay black.
+const heroImg=document.querySelector('.stage img'),letters=[...document.querySelectorAll('.hero h1 i')];
+function tint(){const p=heroImg.getBoundingClientRect(),B='#0a0a0a',W='#fff';letters.forEach(l=>{const r=l.getBoundingClientRect(),st=l.style;st.background=st.webkitBackgroundClip=st.backgroundClip=st.color='';
+  if(r.right<=p.left||r.left>=p.right){l.classList.remove('on');return}
+  if(r.left>=p.left&&r.right<=p.right){l.classList.add('on');return}
+  l.classList.remove('on');const x=(r.left<p.left?p.left:p.right)-r.left,first=r.left<p.left?B:W,second=r.left<p.left?W:B;
+  st.background=`linear-gradient(to right,${first} ${x}px,${second} ${x}px)`;st.webkitBackgroundClip=st.backgroundClip='text';st.color='transparent'})}
+tint();addEventListener('resize',tint);document.fonts&&document.fonts.ready.then(tint);
 </script>
 </body>
 </html>
