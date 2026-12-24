@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rhoman Keitzman</title>
-<meta name="claude:search" content="Model portfolio for Rhoman Keitzman. It opens on a white screen with her name in very large wide letters overlapping one centered portrait, a row of brand and publication credits, then a masonry feed of photos, one of which plays a short clip before settling on a portrait, plus two looping video clips. Visitors scroll a wall of rounded photo tiles in staggered columns and tap any photo to see it full size, then swipe or use arrow keys to move between photos. Looks like a pin board or moodboard gallery.">
+<meta name="claude:search" content="Model portfolio for Rhoman Keitzman. It opens on a white screen with her name in very large wide letters overlapping one centered portrait, a row of brand and publication credits, then a masonry feed of photos, one of which plays a short clip before settling on a portrait, plus several looping video clips. Visitors scroll a wall of rounded photo tiles in staggered columns and tap any photo to see it full size, then swipe or use arrow keys to move between photos. Looks like a pin board or moodboard gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -43,10 +43,11 @@ img{display:block;max-width:100%}
 .credits img.wide{height:44px}
 .credits img.word{height:30px}
 .credits img.long{height:19px}
+.credits img.xlong{height:11px}
 .credits{align-items:center;list-style:none;margin:0 auto;padding:4px 20px 34px;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;font:400 clamp(.62rem,1.6vw,.8rem)/1.2 "Unbounded","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8a8a8a}
 </style>
 <ul class="credits" aria-label="Featured in and worked with">
-  <li><img class="word" src="logo-complex.png" alt="Complex"></li><li><img class="word" src="logo-harpers-bazaar.png" alt="Harper’s Bazaar"></li><li><img src="logo-foot-locker.png" alt="Foot Locker"></li><li><img class="word" src="logo-walmart.png" alt="Walmart"></li><li><img class="long" src="logo-necessaire.png" alt="Nécessaire"></li><li><img class="long" src="logo-olaplex.png" alt="Olaplex"></li><li><img class="wide" src="logo-nationwide.png" alt="Nationwide"></li><li><img class="wide" src="logo-melody-ehsani.png" alt="Melody Ehsani"></li><li><img class="wide" src="logo-a24.png" alt="A24"></li><li><img src="logo-umg.png" alt="Universal Music Group"></li>
+  <li><img class="word" src="logo-complex.png" alt="Complex"></li><li><img class="word" src="logo-harpers-bazaar.png" alt="Harper’s Bazaar"></li><li><img src="logo-foot-locker.png" alt="Foot Locker"></li><li><img class="word" src="logo-walmart.png" alt="Walmart"></li><li><img class="long" src="logo-necessaire.png" alt="Nécessaire"></li><li><img class="long" src="logo-olaplex.png" alt="Olaplex"></li><li><img class="xlong" src="logo-fenty-skin.png" alt="Fenty Skin"></li><li><img class="wide" src="logo-nationwide.png" alt="Nationwide"></li><li><img class="wide" src="logo-melody-ehsani.png" alt="Melody Ehsani"></li><li><img class="wide" src="logo-a24.png" alt="A24"></li><li><img src="logo-umg.png" alt="Universal Music Group"></li>
 </ul>
 
 <style>
@@ -62,14 +63,17 @@ img{display:block;max-width:100%}
   <button class="pin" type="button"><img src="nails.jpg" width="1289" height="1574" alt="Portrait with striped stiletto nails framing the face, wearing a striped rugby shirt"></button>
   <button class="pin" type="button"><img src="olaplex-oil.jpg" width="1400" height="1400" alt="Laughing, holding a bottle of bonding oil over one eye"></button>
   <button class="pin" type="button" data-video="clip-face.mp4"><video class="once" src="clip-face.mp4" poster="sunscreen.jpg" width="720" height="866" muted playsinline preload="auto" aria-label="Short clip in a tan convertible that ends on a close-up face portrait from a sunscreen campaign"></video></button>
+  <button class="pin" type="button" data-video="clip-skin.mp4" data-loop><video src="clip-skin.mp4" poster="clip-skin.jpg" width="540" height="990" muted loop playsinline preload="metadata" aria-label="Skincare campaign clip: close-ups applying products against a blue sky"></video></button>
   <button class="pin" type="button"><img src="lounge.jpg" width="750" height="921" alt="Reclining on a green and yellow gym bench in a cream sweatshirt set with gold jewelry"></button>
   <button class="pin" type="button"><img src="bazaar.jpg" width="1400" height="1871" alt="Close-up beauty shot, smiling upward, holding a silver lash serum tube"></button>
-  <button class="pin" type="button" data-video="clip-dorm.mp4" data-loop><video src="clip-dorm.mp4" poster="clip-dorm.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Clip from a commercial: moving into a dorm room with family, then standing by the window"></video></button>
+  <button class="pin" type="button" data-video="clip-dorm.mp4" data-loop><video src="clip-dorm.mp4" poster="clip-dorm.jpg" width="960" height="540" muted loop playsinline preload="metadata" aria-label="Clip from a commercial: moving into a dorm room with family, then standing by the window"></video></button>
   <button class="pin" type="button"><img src="duo.jpg" width="750" height="924" alt="Standing in a striped polo dress beside a seated model on a gym bench" loading="lazy"></button>
   <button class="pin" type="button"><img src="grass.jpg" width="1206" height="1486" alt="Lying on grass beside another model, holding a yellow sunscreen stick" loading="lazy"></button>
+  <button class="pin" type="button" data-video="clip-billboard.mp4" data-loop><video src="clip-billboard.mp4" poster="clip-billboard.jpg" width="540" height="988" muted loop playsinline preload="metadata" aria-label="Clip of a city billboard showing her in a haircare campaign"></video></button>
   <button class="pin" type="button"><img src="bench.jpg" width="750" height="905" alt="Seated on gym bleachers in a cream sweatshirt and shorts, looking at the camera" loading="lazy"></button>
-  <button class="pin" type="button" data-video="clip-night.mp4" data-loop><video src="clip-night.mp4" poster="clip-night.jpg" width="960" height="556" autoplay muted loop playsinline aria-label="Night-time clip: a group runs toward a brick wall and climbs over a fence"></video></button>
+  <button class="pin" type="button" data-video="clip-night.mp4" data-loop><video src="clip-night.mp4" poster="clip-night.jpg" width="960" height="556" muted loop playsinline preload="metadata" aria-label="Night-time clip: a group runs toward a brick wall and climbs over a fence"></video></button>
   <button class="pin" type="button"><img src="trio-purple.jpg" width="750" height="917" alt="Three models under a basketball hoop, one in a purple knit set" loading="lazy"></button>
+  <button class="pin" type="button" data-video="clip-montage.mp4" data-loop><video src="clip-montage.mp4" poster="clip-montage.jpg" width="540" height="986" muted loop playsinline preload="metadata" aria-label="Skincare campaign clip: a grid of models, including her, against a blue sky"></video></button>
   <button class="pin" type="button"><img src="back.jpg" width="750" height="922" alt="Back view of a sheer peach shirt with a printed crest" loading="lazy"></button>
   <button class="pin" type="button"><img src="trio-stripe.jpg" width="750" height="921" alt="Three models around a gym bench in striped and plaid looks" loading="lazy"></button>
 </main>
@@ -122,8 +126,10 @@ function tint(){const p=heroImg.getBoundingClientRect(),B='#0a0a0a',W='#fff';let
   st.background=`linear-gradient(to right,${first} ${x}px,${second} ${x}px)`;st.webkitBackgroundClip=st.backgroundClip='text';st.color='transparent'})}
 tint();addEventListener('resize',tint);document.fonts&&document.fonts.ready.then(tint);
 // The clip plays once each time its tile scrolls into view, then rests on the final face photo.
-document.querySelectorAll('video.once').forEach(v=>{const go=()=>{v.currentTime=0;v.play().catch(()=>{})};
+document.querySelectorAll('video.once').forEach(v=>{const go=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go()}),{threshold:.6}).observe(v);else go()});
+// Looping clips play only while their tile is on screen.
+document.querySelectorAll('.pin video[loop]').forEach(v=>{if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25}).observe(v);else v.play().catch(()=>{})});
 </script>
 </body>
 </html>
