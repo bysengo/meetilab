@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhoman Keitzman</title>
+<meta name="claude:search" content="Model portfolio for Rhoman Keitzman. It opens on a white screen with her name in very large wide letters overlapping one centered portrait, a row of brand and publication credits, then a masonry photo feed. Visitors scroll a wall of rounded photo tiles in staggered columns and tap any photo to see it full size, then swipe or use arrow keys to move between photos. Looks like a pin board or moodboard gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a text-free masonry wall, 2 columns on a phone growing to 5, rounded tiles, tap to enlarge. */
+:root{--bg:#ffffff;--tile:#ececec;--veil:rgba(255,255,255,.97);--btn:#f1f1f1;--ink:#111;--gap:10px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #e60023;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#fff;padding:9vh 0 7vh;overflow:hidden}
+.stage{position:relative;--w:min(60vw,46vh);width:100%;height:calc(var(--w)*1.6)}
+.stage img{position:absolute;left:50%;top:0;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);object-fit:cover;border-radius:10px}
+.hero h1{margin:0;font:400 10vw/1 "Unbounded","Arial Black",sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.hero h1 span{position:absolute;white-space:nowrap}
+.hero h1 .a{left:5vw;top:20%}
+.hero h1 .b{right:4vw;top:62%}
+@media (min-width:760px){.stage{--w:min(28vw,48vh)}.hero h1{font-size:6.2vw}.hero h1 .a{left:8vw}.hero h1 .b{right:6vw}}
+</style>
+<header class="hero">
+  <div class="stage">
+    <img src="olaplex-oil.jpg" alt="Rhoman Keitzman laughing, holding a small bottle over one eye">
+    <h1><span class="a">Rhoman</span> <span class="b">Keitzman</span></h1>
+  </div>
+</header>
+
+<style>
+.credits img{height:64px;width:auto}
+.credits img.wide{height:44px}
+.credits img.word{height:30px}
+.credits{align-items:center;list-style:none;margin:0 auto;padding:4px 20px 34px;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;font:400 clamp(.62rem,1.6vw,.8rem)/1.2 "Unbounded","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8a8a8a}
+</style>
+<ul class="credits" aria-label="Featured in and worked with">
+  <li><img class="word" src="logo-complex.png" alt="Complex"></li><li><img class="word" src="logo-harpers-bazaar.png" alt="Harper’s Bazaar"></li><li><img src="logo-foot-locker.png" alt="Foot Locker"></li><li><img class="word" src="logo-walmart.png" alt="Walmart"></li><li><img class="wide" src="logo-nationwide.png" alt="Nationwide"></li><li><img class="wide" src="logo-melody-ehsani.png" alt="Melody Ehsani"></li><li><img class="wide" src="logo-a24.png" alt="A24"></li><li><img src="logo-umg.png" alt="Universal Music Group"></li>
+</ul>
+
+<style>
+.feed{columns:2;column-gap:var(--gap);padding:var(--gap) 16px 32px;max-width:1500px;margin:0 auto}
+@media (min-width:640px){.feed{columns:3;--gap:14px}}
+@media (min-width:960px){.feed{columns:4;--gap:16px}}
+@media (min-width:1280px){.feed{columns:5}}
+.pin{display:block;width:100%;margin:0 0 var(--gap);padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--tile);cursor:zoom-in;break-inside:avoid}
+.pin img{width:100%;height:auto;transition:filter .2s ease}
+.pin:hover img{filter:brightness(.88)}
+</style>
+<main class="feed" id="feed">
+  <button class="pin" type="button"><img src="nails.jpg" width="1289" height="1574" alt="Portrait with striped stiletto nails framing the face, wearing a striped rugby shirt"></button>
+  <button class="pin" type="button"><img src="olaplex-oil.jpg" width="1400" height="1400" alt="Laughing, holding a bottle of bonding oil over one eye"></button>
+  <button class="pin" type="button"><img src="lounge.jpg" width="750" height="921" alt="Reclining on a green and yellow gym bench in a cream sweatshirt set with gold jewelry"></button>
+  <button class="pin" type="button"><img src="bazaar.jpg" width="1400" height="1871" alt="Close-up beauty shot, smiling upward, holding a silver lash serum tube"></button>
+  <button class="pin" type="button"><img src="duo.jpg" width="750" height="924" alt="Standing in a striped polo dress beside a seated model on a gym bench" loading="lazy"></button>
+  <button class="pin" type="button"><img src="bench.jpg" width="750" height="905" alt="Seated on gym bleachers in a cream sweatshirt and shorts, looking at the camera" loading="lazy"></button>
+  <button class="pin" type="button"><img src="trio-purple.jpg" width="750" height="917" alt="Three models under a basketball hoop, one in a purple knit set" loading="lazy"></button>
+  <button class="pin" type="button"><img src="back.jpg" width="750" height="922" alt="Back view of a sheer peach shirt with a printed crest" loading="lazy"></button>
+  <button class="pin" type="button"><img src="trio-stripe.jpg" width="750" height="921" alt="Three models around a gym bench in striped and plaid looks" loading="lazy"></button>
+</main>
+
+<style>
+dialog.lb{border:0;padding:0;background:var(--veil);width:100vw;height:100%;max-width:none;max-height:none}
+dialog.lb::backdrop{background:var(--bg)}
+.lb-in{position:relative;height:100%;padding:16px;display:grid;place-items:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;cursor:zoom-out}
+.lb button{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:var(--btn);cursor:pointer;display:grid;place-items:center}
+.lb svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lbClose{top:14px;left:14px}
+#lbPrev{left:14px;top:50%;margin-top:-22px}
+#lbNext{right:14px;top:50%;margin-top:-22px}
+@media (max-width:640px){#lbPrev,#lbNext{display:none}}
+</style>
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-in">
+    <img id="lbImg" src="" alt="">
+    <button type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <button type="button" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 20 20"><path d="M12.5 3.5L6 10l6.5 6.5"/></svg></button>
+    <button type="button" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 20 20"><path d="M7.5 3.5L14 10l-6.5 6.5"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+const pins=[...document.querySelectorAll('.pin')],lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+let cur=0;
+function show(i){cur=(i+pins.length)%pins.length;const im=pins[cur].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt}
+pins.forEach((p,i)=>p.addEventListener('click',()=>{show(i);lb.showModal()}));
+document.getElementById('lbClose').onclick=()=>lb.close();
+document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbNext').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(!e.target.closest('button'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x0=null,swiped=false;
+lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;swiped=false},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){show(cur+(d<0?1:-1));swiped=true}x0=null});
+lb.addEventListener('click',e=>{if(swiped){e.stopImmediatePropagation();swiped=false}},true);
+</script>
+</body>
+</html>
