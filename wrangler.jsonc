@@ -1,0 +1,6 @@
+{
+  // Cloudflare serves the Rhoman portfolio (the /rhoman folder) as a static site.
+  "name": "rhoman",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./rhoman" }
+}
