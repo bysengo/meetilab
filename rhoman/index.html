@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rhoman Keitzman</title>
-<meta name="claude:search" content="Model portfolio for Rhoman Keitzman. It opens on a white screen with her name in very large wide letters overlapping one centered portrait, a row of brand and publication credits, then a masonry feed of photos and one short looping clip. Visitors scroll a wall of rounded photo tiles in staggered columns and tap any photo to see it full size, then swipe or use arrow keys to move between photos. Looks like a pin board or moodboard gallery.">
+<meta name="claude:search" content="Model portfolio for Rhoman Keitzman. It opens on a white screen with her name in very large wide letters overlapping one centered portrait, a row of brand and publication credits, then a masonry feed of photos, one of which plays a short clip before settling on a portrait. Visitors scroll a wall of rounded photo tiles in staggered columns and tap any photo to see it full size, then swipe or use arrow keys to move between photos. Looks like a pin board or moodboard gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -61,10 +61,9 @@ img{display:block;max-width:100%}
 <main class="feed" id="feed">
   <button class="pin" type="button"><img src="nails.jpg" width="1289" height="1574" alt="Portrait with striped stiletto nails framing the face, wearing a striped rugby shirt"></button>
   <button class="pin" type="button"><img src="olaplex-oil.jpg" width="1400" height="1400" alt="Laughing, holding a bottle of bonding oil over one eye"></button>
-  <button class="pin" type="button"><img src="sunscreen.jpg" width="1116" height="1342" alt="Close-up face portrait with eyes closed, from a sunscreen campaign"></button>
+  <button class="pin" type="button" data-video="clip-face.mp4"><video class="once" src="clip-face.mp4" poster="sunscreen.jpg" width="720" height="866" muted playsinline preload="auto" aria-label="Short clip in a tan convertible that ends on a close-up face portrait from a sunscreen campaign"></video></button>
   <button class="pin" type="button"><img src="lounge.jpg" width="750" height="921" alt="Reclining on a green and yellow gym bench in a cream sweatshirt set with gold jewelry"></button>
   <button class="pin" type="button"><img src="bazaar.jpg" width="1400" height="1871" alt="Close-up beauty shot, smiling upward, holding a silver lash serum tube"></button>
-  <button class="pin" type="button" data-video="clip-car.mp4"><video src="clip-car.mp4" poster="clip-car.jpg" width="720" height="710" autoplay muted loop playsinline aria-label="Short clip: seated in a tan convertible, glancing over her shoulder"></video></button>
   <button class="pin" type="button"><img src="duo.jpg" width="750" height="924" alt="Standing in a striped polo dress beside a seated model on a gym bench" loading="lazy"></button>
   <button class="pin" type="button"><img src="grass.jpg" width="1206" height="1486" alt="Lying on grass beside another model, holding a yellow sunscreen stick" loading="lazy"></button>
   <button class="pin" type="button"><img src="bench.jpg" width="750" height="905" alt="Seated on gym bleachers in a cream sweatshirt and shorts, looking at the camera" loading="lazy"></button>
@@ -89,7 +88,7 @@ dialog.lb::backdrop{background:var(--bg)}
 <dialog class="lb" id="lb" aria-label="Photo viewer">
   <div class="lb-in">
     <img id="lbImg" src="" alt="">
-    <video id="lbVid" autoplay muted loop playsinline hidden></video>
+    <video id="lbVid" muted playsinline hidden></video>
     <button type="button" id="lbClose" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
     <button type="button" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 20 20"><path d="M12.5 3.5L6 10l6.5 6.5"/></svg></button>
     <button type="button" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 20 20"><path d="M7.5 3.5L14 10l-6.5 6.5"/></svg></button>
@@ -100,7 +99,7 @@ dialog.lb::backdrop{background:var(--bg)}
 const pins=[...document.querySelectorAll('.pin')],lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
 let cur=0;
 const lbVid=document.getElementById('lbVid');
-function show(i){cur=(i+pins.length)%pins.length;const v=pins[cur].dataset.video,im=pins[cur].querySelector('img');lbImg.hidden=!!v;lbVid.hidden=!v;if(v){lbVid.src=v;lbVid.play().catch(()=>{})}else{lbVid.pause();lbImg.src=im.src;lbImg.alt=im.alt}}
+function show(i){cur=(i+pins.length)%pins.length;const v=pins[cur].dataset.video,im=pins[cur].querySelector('img');lbImg.hidden=!!v;lbVid.hidden=!v;if(v){lbVid.src=v;lbVid.currentTime=0;lbVid.play().catch(()=>{})}else{lbVid.pause();lbImg.src=im.src;lbImg.alt=im.alt}}
 lb.addEventListener('close',()=>lbVid.pause());
 pins.forEach((p,i)=>p.addEventListener('click',()=>{show(i);lb.showModal()}));
 document.getElementById('lbClose').onclick=()=>lb.close();
@@ -120,6 +119,9 @@ function tint(){const p=heroImg.getBoundingClientRect(),B='#0a0a0a',W='#fff';let
   l.classList.remove('on');const x=(r.left<p.left?p.left:p.right)-r.left,first=r.left<p.left?B:W,second=r.left<p.left?W:B;
   st.background=`linear-gradient(to right,${first} ${x}px,${second} ${x}px)`;st.webkitBackgroundClip=st.backgroundClip='text';st.color='transparent'})}
 tint();addEventListener('resize',tint);document.fonts&&document.fonts.ready.then(tint);
+// The clip plays once each time its tile scrolls into view, then rests on the final face photo.
+document.querySelectorAll('video.once').forEach(v=>{const go=()=>{v.currentTime=0;v.play().catch(()=>{})};
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go()}),{threshold:.6}).observe(v);else go()});
 </script>
 </body>
 </html>
