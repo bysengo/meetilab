@@ -129,6 +129,8 @@ tint();addEventListener('resize',tint);document.fonts&&document.fonts.ready.then
 document.querySelectorAll('video.once').forEach(v=>{let seen=false,t;const go=()=>{clearTimeout(t);if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
   v.addEventListener('ended',()=>{t=setTimeout(()=>{if(seen)go()},1800)});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)go();else{clearTimeout(t);v.pause()}}),{threshold:.6}).observe(v);else{seen=true;go()}});
+// Looping clips play only while their tile is on screen.
+document.querySelectorAll('.pin video[loop]').forEach(v=>{if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25}).observe(v);else v.play().catch(()=>{})});
 </script>
 </body>
 </html>
