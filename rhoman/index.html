@@ -106,6 +106,7 @@ let cur=0;
 const lbVid=document.getElementById('lbVid');
 function show(i){cur=(i+pins.length)%pins.length;const v=pins[cur].dataset.video,im=pins[cur].querySelector('img');lbImg.hidden=!!v;lbVid.hidden=!v;if(v){lbVid.loop='loop' in pins[cur].dataset;lbVid.src=v;lbVid.currentTime=0;lbVid.play().catch(()=>{})}else{lbVid.pause();lbImg.src=im.src;lbImg.alt=im.alt}}
 lb.addEventListener('close',()=>lbVid.pause());
+lbVid.addEventListener('ended',()=>setTimeout(()=>{if(lb.open&&!lbVid.hidden&&lbVid.ended){lbVid.currentTime=0;lbVid.play().catch(()=>{})}},1800));
 pins.forEach((p,i)=>p.addEventListener('click',()=>{show(i);lb.showModal()}));
 document.getElementById('lbClose').onclick=()=>lb.close();
 document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();show(cur-1)};
@@ -124,11 +125,10 @@ function tint(){const p=heroImg.getBoundingClientRect(),B='#0a0a0a',W='#fff';let
   l.classList.remove('on');const x=(r.left<p.left?p.left:p.right)-r.left,first=r.left<p.left?B:W,second=r.left<p.left?W:B;
   st.background=`linear-gradient(to right,${first} ${x}px,${second} ${x}px)`;st.webkitBackgroundClip=st.backgroundClip='text';st.color='transparent'})}
 tint();addEventListener('resize',tint);document.fonts&&document.fonts.ready.then(tint);
-// The clip plays once each time its tile scrolls into view, then rests on the final face photo.
-document.querySelectorAll('video.once').forEach(v=>{const go=()=>{if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go()}),{threshold:.6}).observe(v);else go()});
-// Looping clips play only while their tile is on screen.
-document.querySelectorAll('.pin video[loop]').forEach(v=>{if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25}).observe(v);else v.play().catch(()=>{})});
+// The clip plays, rests on the final face photo for a moment, then replays for as long as its tile is on screen.
+document.querySelectorAll('video.once').forEach(v=>{let seen=false,t;const go=()=>{clearTimeout(t);if(v.ended)v.currentTime=0;v.play().catch(()=>{})};
+  v.addEventListener('ended',()=>{t=setTimeout(()=>{if(seen)go()},1800)});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;if(seen)go();else{clearTimeout(t);v.pause()}}),{threshold:.6}).observe(v);else{seen=true;go()}});
 </script>
 </body>
 </html>
